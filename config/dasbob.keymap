@@ -16,26 +16,40 @@
     };
 
     macros {
-        repeat: repeat {
+        save {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp NUMBER_2 &kp NUMBER_4 &kp NUMBER_2 &kp NUMBER_4 &kp NUMBER_2 &kp NUMBER_4>;
-            label = "REPEAT";
+            bindings = <&kp LEFT_GUI &kp S>;
+            label = "SAVE";
         };
 
-        snip: snip {
+        copy {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LSHFT &kp LEFT_GUI &kp S>;
-            label = "SNIP";
+            bindings = <&kp LEFT_GUI &kp S>;
+            label = "COPY";
         };
 
-        lock: lock {
+        paste {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LEFT_GUI &kp L>;
-            label = "LOCK";
+            bindings = <&kp LEFT_GUI &kp V>;
+            label = "PASTE";
         };
+
+        undo {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LEFT_GUI &kp Z>;
+            label = "UNDO";
+        }
+
+        select_all {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LEFT_GUI &kp A>;
+            label = "SELECT_ALL";
+        }
     };
 
     keymap {
@@ -49,6 +63,15 @@
 &kp H  &kp I              &hm LEFT_GUI E   &hm LEFT_SHIFT A  &kp DOT        &kp P      &hm LEFT_SHIFT D  &hm LEFT_GUI R  &kp S    &kp L
 &kp X  &kp DOUBLE_QUOTES  &kp SLASH        &kp COMMA         &kp SEMICOLON  &kp B      &kp C             &kp M           &kp W    &kp V
                           &kp ESCAPE       &lt 1 T           &lt 3 SPACE    &kp ENTER  &lt 2 SPACE       &kp BACKSPACE
+            >;
+        };
+
+        Nav {
+            bindings = <
+&trans  &trans       &trans   &trans  &trans  &trans  &trans    &trans    &trans  &trans
+&trans  &select_all  &save    &copy   &trans  &trans  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT
+&trans  &undo        &cut     &paste  &trans  &trans  &trans    &trans    &trans  &trans
+                     &trans   &trans  &trans  &trans  &trans    &trans
             >;
         };
 

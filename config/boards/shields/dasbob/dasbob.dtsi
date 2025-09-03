@@ -13,6 +13,16 @@
 		zmk,matrix_transform = &default_transform;
 	};
 
+	combos {
+        compatible = "zmk,combos";
+
+        combo_bootloader {
+            timeout-ms = <50>;
+            key-positions = <XX YY>;
+            bindings = <&bootloader>;
+        };
+    };
+
 	default_transform: keymap_transform_0 {
 		compatible = "zmk,matrix-transform";
 		columns = <36>;
